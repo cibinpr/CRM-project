@@ -12,25 +12,25 @@ def seed_demo_data(db: Session) -> None:
     demo_pw = hash_password("DemoPass123!")
 
     admin = User(
-        email="admin@pulsecrm.local",
+        email="admin@pulsecrm.com",
         full_name="Alex Mercer",
         hashed_password=demo_pw,
         role="admin",
     )
     manager = User(
-        email="manager@pulsecrm.local",
+        email="manager@pulsecrm.com",
         full_name="Priya Nair",
         hashed_password=demo_pw,
         role="sales_manager",
     )
     rep = User(
-        email="rep@pulsecrm.local",
+        email="rep@pulsecrm.com",
         full_name="Jordan Lee",
         hashed_password=demo_pw,
         role="sales_rep",
     )
     viewer = User(
-        email="viewer@pulsecrm.local",
+        email="viewer@pulsecrm.com",
         full_name="Taylor Chen",
         hashed_password=demo_pw,
         role="viewer",

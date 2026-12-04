@@ -53,10 +53,10 @@ When `SEED_DEMO_DATA=true` (enabled by default in `.env.example` for local evalu
 
 | Role | Email | Password |
 | :--- | :--- | :--- |
-| Admin | `admin@pulsecrm.local` | `DemoPass123!` |
-| Sales Manager | `manager@pulsecrm.local` | `DemoPass123!` |
-| Sales Rep | `rep@pulsecrm.local` | `DemoPass123!` |
-| Viewer | `viewer@pulsecrm.local` | `DemoPass123!` |
+| Admin | `admin@pulsecrm.com` | `DemoPass123!` |
+| Sales Manager | `manager@pulsecrm.com` | `DemoPass123!` |
+| Sales Rep | `rep@pulsecrm.com` | `DemoPass123!` |
+| Viewer | `viewer@pulsecrm.com` | `DemoPass123!` |
 
 > **Security Note:** Disable `SEED_DEMO_DATA` or rotate all passwords before deploying to production.
 

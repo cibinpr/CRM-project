@@ -55,7 +55,7 @@ def test_health():
 
 
 def test_rbac_viewer_cannot_mutate():
-    headers = _login("viewer@pulsecrm.local")
+    headers = _login("viewer@pulsecrm.com")
     assert client.get("/api/analytics/dashboard", headers=headers).status_code == 200
     assert (
         client.post(
@@ -68,7 +68,7 @@ def test_rbac_viewer_cannot_mutate():
 
 
 def test_csv_import_and_export():
-    headers = _login("manager@pulsecrm.local")
+    headers = _login("manager@pulsecrm.com")
     csv_data = "first_name,last_name,email,company,status\nSam,Rivera,sam@acme.io,Acme Corp,active\n"
     res = client.post(
         "/api/contacts/import",
@@ -84,7 +84,7 @@ def test_csv_import_and_export():
 
 
 def test_analytics_reports_and_export():
-    headers = _login("admin@pulsecrm.local")
+    headers = _login("admin@pulsecrm.com")
     dash = client.get("/api/analytics/dashboard", headers=headers)
     assert dash.status_code == 200
     assert dash.json()["kpis"]["won_revenue"] > 0

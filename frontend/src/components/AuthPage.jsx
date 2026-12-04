@@ -3,15 +3,15 @@ import { ShieldCheck, Sparkles } from 'lucide-react';
 import { apiRequest, setToken } from '../api';
 
 const DEMO_ACCOUNTS = [
-  { label: 'Admin', email: 'admin@pulsecrm.local', role: 'Full access + User Admin' },
-  { label: 'Sales Manager', email: 'manager@pulsecrm.local', role: 'Team pipeline & CSV' },
-  { label: 'Sales Rep', email: 'rep@pulsecrm.local', role: 'Own records & CSV' },
-  { label: 'Viewer', email: 'viewer@pulsecrm.local', role: 'Read-only analytics' },
+  { label: 'Admin', email: 'admin@pulsecrm.com', role: 'Full access + User Admin' },
+  { label: 'Sales Manager', email: 'manager@pulsecrm.com', role: 'Team pipeline & CSV' },
+  { label: 'Sales Rep', email: 'rep@pulsecrm.com', role: 'Own records & CSV' },
+  { label: 'Viewer', email: 'viewer@pulsecrm.com', role: 'Read-only analytics' },
 ];
 
 export default function AuthPage({ onAuth }) {
   const [mode, setMode] = useState('login');
-  const [email, setEmail] = useState('admin@pulsecrm.local');
+  const [email, setEmail] = useState('admin@pulsecrm.com');
   const [password, setPassword] = useState('DemoPass123!');
   const [fullName, setFullName] = useState('');
   const [error, setError] = useState('');
