@@ -15,7 +15,7 @@ fi
 
 echo "Rolling back to commit: $TARGET_COMMIT"
 git checkout "$TARGET_COMMIT"
-docker compose up -d --build --remove-orphans
+docker compose up -d --build
 
 for i in $(seq 1 15); do
   if curl -fsS http://localhost:8000/api/health >/dev/null && curl -fsS http://localhost:3000 >/dev/null; then

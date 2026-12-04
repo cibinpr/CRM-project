@@ -79,7 +79,7 @@ jobs:
             echo "WARNING: Created .env from .env.example — update production secrets on the VM."
           fi
 
-          docker compose up -d --build --remove-orphans
+          docker compose up -d --build
 
           echo "Waiting for backend and frontend health..."
           for i in $(seq 1 20); do
