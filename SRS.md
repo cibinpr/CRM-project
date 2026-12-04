@@ -223,22 +223,36 @@ Schema initialization is automated on startup; bulk contact onboarding is suppor
 
 ### 8.1 Environments
 - **Development:** Local Vite dev server (`5173`) + Uvicorn (`8000`) or Docker Compose.
-- **Production:** Docker Compose with `.env` overrides and managed PostgreSQL or persistent volume.
+- **Production (Azure VM):**
+  - **Host / IP:** `20.41.222.98` (Hostname: `Myapp`)
+  - **Operating System:** Ubuntu 24.04.5 LTS (`x86_64`)
+  - **Deployment User:** `azureuser`
+  - **Deployment Directory:** `/home/azureuser/crm-project`
 
 ### 8.2 Containerisation
-`docker-compose.yml` defines `db` (PostgreSQL 16), `backend` (FastAPI), and `frontend` (Nginx) on a shared bridge network with health checks.
+`docker-compose.yml` defines three services on a shared Docker bridge network with `restart: unless-stopped`:
+- **`db` (`postgres:16-alpine`):** Internal port `5432`, persistent volume `postgres_data`, health check via `pg_isready`.
+- **`backend` (FastAPI/Uvicorn):** Exposed on port `8000`, depends on healthy `db`, health check via `GET /api/health`.
+- **`frontend` (Nginx + React SPA):** Exposed on host port `3000` -> container `80`, proxies `/api/*` to `backend:8000`, depends on healthy `backend`, health check via `wget` on `127.0.0.1`.
 
 ### 8.3 CI/CD
-Automated lint/build/test checks before merging to `main` (pytest for backend, `npm run build` for frontend).
+Defined in `.github/workflows/ci-cd.yml`:
+1. **Trigger:** Push or Pull Request to `main` (and `workflow_dispatch`).
+2. **`test-and-build` Job:** Checks out code, installs Python 3.11 dependencies and runs `pytest -v`, installs Node 20 dependencies (`npm ci`) and runs `npm run build`.
+3. **`deploy` Job (on push to `main`):** Connects to the Azure VM via SSH using `webfactory/ssh-agent`, records `.last_working_commit`, pulls `main`, runs `docker compose up -d --build --remove-orphans`, and verifies `http://localhost:8000/api/health` and `http://localhost:3000` return HTTP 200.
 
 ### 8.4 Configuration and Secrets
-Configured via `.env` (copied from `.env.example`): `DATABASE_URL`, `JWT_SECRET_KEY`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `CORS_ORIGINS`.
+- **VM Runtime Secrets:** Stored only in `/home/azureuser/crm-project/.env` (excluded from Git via `.gitignore`). Never committed to GitHub.
+- **GitHub Actions Secrets:**
+  - `AZURE_VM_HOST`: `20.41.222.98`
+  - `AZURE_VM_USER`: `azureuser`
+  - `AZURE_VM_SSH_KEY`: Private SSH key contents for `azureuser`
 
 ### 8.5 Backup and Recovery
-Use `pg_dump` against the `db` container to snapshot PostgreSQL data regularly.
+Use `pg_dump` against the `db` container (`docker compose exec db pg_dump -U crm_user pulsecrm > backup.sql`) to snapshot PostgreSQL data regularly.
 
 ### 8.6 Rollback
-Revert to the previous Git commit/tag and run `docker compose up -d --build`.
+Run `./scripts/rollback.sh` on the Azure VM (or pass a specific commit SHA: `./scripts/rollback.sh <commit-sha>`). It checks out `.last_working_commit`, rebuilds and restarts containers via `docker compose up -d --build --remove-orphans`, and verifies health endpoints.
 
 ---
 

@@ -90,5 +90,20 @@ cd frontend
 npm run build
 ```
 
+## CI/CD & Azure VM Deployment
+
+- **Pipeline:** [`.github/workflows/ci-cd.yml`](./.github/workflows/ci-cd.yml)
+  - Runs `pytest -v` (backend) and `npm ci && npm run build` (frontend) on every push/PR to `main`.
+  - On push to `main`, deploys via SSH to the Azure VM (`/home/azureuser/crm-project`), rebuilds Docker Compose services, and verifies `/api/health` and frontend HTTP 200.
+- **Required GitHub Actions Secrets:**
+  - `AZURE_VM_HOST` (`20.41.222.98`)
+  - `AZURE_VM_USER` (`azureuser`)
+  - `AZURE_VM_SSH_KEY` (private SSH key for `azureuser`)
+- **Rollback Procedure:**
+  ```bash
+  cd /home/azureuser/crm-project
+  ./scripts/rollback.sh        # Rolls back to .last_working_commit (or pass a commit SHA)
+  ```
+
 ## Documentation
 - [Software Requirements Specification (SRS)](./SRS.md)
